@@ -16,8 +16,19 @@ export const APP_FEATURES = [
   "Retrouver ses commandes",
 ];
 
+// Screens shown in the loyalty section of /application, independently of
+// the introductory gallery and the home-page promotion.
+const LOYALTY_SCREENSHOTS = [
+  { imageUrl: "/images/fidelite-utiliser-points.png", caption: "Utiliser ses points" },
+  { imageUrl: "/images/fidelite-reduction.png", caption: "Réduction appliquée" },
+  { imageUrl: "https://owtemiaaqfaxwgpalcyi.supabase.co/storage/v1/object/public/media/galerie/1797423686674-ba9xnw.jpg", caption: "Commande passée" },
+] as const;
+
 export function AppPromo({ settings, full }: { settings: SiteSettings; full?: boolean }) {
   const shots = settings.appScreenshots;
+  const left = full ? LOYALTY_SCREENSHOTS[0] : shots[1];
+  const center = full ? LOYALTY_SCREENSHOTS[1] : shots[0];
+  const right = full ? LOYALTY_SCREENSHOTS[2] : shots[2];
   return (
     <Section id="application" className="relative overflow-hidden bg-cream-dark">
       <div className="absolute inset-0 pattern-dots" aria-hidden />
@@ -53,9 +64,9 @@ export function AppPromo({ settings, full }: { settings: SiteSettings; full?: bo
           <Reveal delay={0.15} className="relative flex justify-center">
             <div className="absolute inset-x-10 top-10 -z-0 h-72 rounded-full bg-gold/30 blur-3xl" aria-hidden />
             <div className="relative flex items-end gap-4">
-              <PhoneMockup src={shots[1]?.imageUrl} alt={shots[1]?.caption ?? "Écran de l'application Sankadiokro"} className="hidden sm:block sm:w-[200px] translate-y-8 opacity-90" />
-              <PhoneMockup src={shots[0]?.imageUrl} alt={shots[0]?.caption ?? "Écran d'accueil de l'application Sankadiokro"} />
-              <PhoneMockup src={shots[2]?.imageUrl} alt={shots[2]?.caption ?? "Écran de commande de l'application Sankadiokro"} className="hidden md:block sm:w-[200px] translate-y-8 opacity-90" />
+              <PhoneMockup src={left?.imageUrl} alt={left?.caption ?? "Écran de l'application Sankadiokro"} className="hidden sm:block sm:w-[200px] translate-y-8 opacity-90" />
+              <PhoneMockup src={center?.imageUrl} alt={center?.caption ?? "Écran d'accueil de l'application Sankadiokro"} />
+              <PhoneMockup src={right?.imageUrl} alt={right?.caption ?? "Écran de commande de l'application Sankadiokro"} className="hidden md:block sm:w-[200px] translate-y-8 opacity-90" />
             </div>
           </Reveal>
         </div>
