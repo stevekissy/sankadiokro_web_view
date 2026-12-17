@@ -9,14 +9,28 @@ export function MenuView({ categories, dishes }: { categories: MenuCategory[]; d
   const [active, setActive] = useState<string>("all");
   const [q, setQ] = useState("");
 
-  const filtered = useMemo(() => {
+  const grouped = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return dishes.filter((d) => (active === "all" || d.categoryId === active) && (!needle || d.name.toLowerCase().includes(needle) || d.description?.toLowerCase().includes(needle)));
-  }, [dishes, active, q]);
+    const filtered = dishes.filter((dish) =>
+      !needle || dish.name.toLowerCase().includes(needle) || dish.description?.toLowerCase().includes(needle),
+    );
 
-  const grouped = categories
-    .map((c) => ({ category: c, items: filtered.filter((d) => d.categoryId === c.id) }))
-    .filter((g) => g.items.length > 0);
+    return categories
+      .filter((category) => active === "all" || category.id === active)
+      .map((category) => {
+        const items = filtered.filter((dish) => dish.categoryId === category.id);
+        if (active !== category.id || category.slug !== "specialites") return { category, items };
+
+        const featured = categories
+          .filter((other) => other.id !== category.id)
+          .flatMap((other) => filtered.filter((dish) =>
+            dish.categoryId === other.id && dish.featured && Boolean(dish.imageUrl),
+          ));
+
+        return { category, items: [...items, ...featured] };
+      })
+      .filter((group) => group.items.length > 0);
+  }, [categories, dishes, active, q]);
 
   return (
     <div>
